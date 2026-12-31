@@ -1,0 +1,23 @@
+name: ios
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Build
+        run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: |
+            build/ACE-unsigned.ipa
+            build/SHA256.txt
+          retention-days: 1
+          if-no-files-found: error
